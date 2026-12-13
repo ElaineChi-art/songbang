@@ -312,13 +312,13 @@ function viewLanding() {
     <h1>送棒</h1>
     <p class="lead">用一個棒，讓朋友知道你看見了他的好。</p>
     <div class="orbit" aria-hidden="true">${CATS.map(c => `<div>${catIcon(c.key, 48, 15)}</div>`).join('')}</div>
-    <button class="btn btn-fb" id="fbgo"><span class="f" aria-hidden="true">f</span>以 Facebook 帳號繼續</button>
-    <p class="sim-note"><span class="sim-pill">${ic('shield', 'ico-xs')}模擬平台</span><br>不會連到真的 Facebook，也不需要密碼：<br>登入的是《Facebook 程式開發經典》範例的示範帳號。<br>資料只存在這台裝置的瀏覽器，不會上傳。</p>
+    <button class="btn btn-fb" id="fbgo">${ic('user')}選擇示範帳號登入</button>
+    <p class="sim-note"><span class="sim-pill">${ic('shield', 'ico-xs')}模擬平台</span><br>不會連到真的 Facebook，也不需要密碼：<br>登入的是虛構的示範帳號（模擬書中 2009 年的 Facebook 登入）。<br>資料只存在這台裝置的瀏覽器，不會上傳。</p>
   </div></div>`;
   $('#fbgo').onclick = openAccounts;
 }
 async function openAccounts() {
-  const s = sheet('選擇測試帳號', `<p class="small muted" style="margin:0 4px 10px">示範帳號（不需要密碼）。同一台裝置可以隨時切換，看看朋友收到的棒與邀請。</p><div id="accts">${skeletonLines(5)}</div>`);
+  const s = sheet('選擇示範帳號', `<p class="small muted" style="margin:0 4px 10px">示範帳號（不需要密碼）。同一台裝置可以隨時切換，看看朋友收到的棒與邀請。</p><div id="accts">${skeletonLines(5)}</div>`);
   try {
     const r = await api('accounts');
     $('#accts', s).innerHTML = r.accounts.map(a => `<button class="acct" data-uid="${a.uid}">${av(a, 'av-48')}<div class="grow"><div style="font-weight:700">${esc(a.name)}</div>
@@ -790,7 +790,7 @@ function viewAbout() {
   frame('about', '關於送棒', `<div class="card about-hero">${brand(72).replace('<svg ', '<svg style="margin:0 auto" ')}<h1>送棒 Compliments</h1>
       <p>《Facebook 程式開發經典》（John Maver、Cappy Popp 著，2009）全書的範例「送棒 Compliments」，把第 6–16 章教的能力整合成一個 2026 年風格的產品。</p>
       <div class="row wrap" style="justify-content:center;margin-top:16px;gap:8px"><a class="btn btn-primary" href="send">${ic('sparkle', 'ico-sm')}送一個棒</a><button class="btn btn-secondary" data-act="reset">${ic('bolt', 'ico-sm')}重設示範資料</button></div></div>
-    <div class="banner warn" style="margin-top:14px">${ic('shield')}<div class="small"><b>雲端版：資料存在這支手機的瀏覽器，不會上傳。</b>這不是真的 Facebook：後端換成瀏覽器裡的「2009 年 Facebook 平台模擬」，帳號都是示範帳號、不需要密碼，也不連任何 Facebook 服務。書中的 REST API、FBML、通知、範本記事在真實世界都已停用。另有本機 PHP 版（Elaine 的 Mac 上），是《Facebook 程式開發經典》照書實作的學習地圖的一部分。</div></div>
+    <div class="banner warn" style="margin-top:14px">${ic('shield')}<div class="small"><b>雲端版：資料存在這支手機的瀏覽器，不會上傳。</b>這不是真的 Facebook：後端換成瀏覽器裡的「2009 年 Facebook 平台模擬」，帳號都是示範帳號、不需要密碼，也不連任何 Facebook 服務。書中的 REST API、FBML、通知、範本記事在真實世界都已停用。本機 PHP 版是學習地圖：照《Facebook 程式開發經典》逐章實作，在作者自己的電腦上執行；這個雲端版是拿來用的版本。</div></div>
     <div class="section-title">每個功能用到書中哪一章</div>
     <div class="card">${F.map(([i, c, t, ch, apiTxt]) => `<div class="feat"><span class="fi" style="background:${c}">${ic(i, 'ico-sm')}</span><div class="grow"><b>${t}</b><span class="ch">${ch}</span><div class="api">${esc(apiTxt)}</div></div></div>`).join('')}</div>
     <div class="section-title">架構</div>

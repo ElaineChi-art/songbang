@@ -1,5 +1,5 @@
 /* 送棒雲端版 — Service Worker：離線也能開（先試網路拿最新版，連不上就用快取） */
-const CACHE = 'songbang-v1';
+const CACHE = 'songbang-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/app.css', 'assets/app.js', 'assets/platform.js', 'assets/store.js', 'assets/server.js',
   'assets/seed.json', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -87,7 +87,8 @@ rep('href="c/${id}?view=public" target="_blank" rel="noopener"', 'href="${esc(sh
 # 6. 登入頁、同意頁的說明文字
 rep("""    <p class="sim-note"><span class="sim-pill">${ic('shield', 'ico-xs')}本機模擬</span><br>不會連到真的 Facebook，也不需要密碼：<br>登入的是《Facebook 程式開發經典》模擬平台上的測試帳號。</p>
     <p class="sim-note" style="margin-top:10px"><a href="/">學習地圖（成果總覽）</a></p>""",
-    """    <p class="sim-note"><span class="sim-pill">${ic('shield', 'ico-xs')}模擬平台</span><br>不會連到真的 Facebook，也不需要密碼：<br>登入的是《Facebook 程式開發經典》範例的示範帳號。<br>資料只存在這台裝置的瀏覽器，不會上傳。</p>""")
+    """    <p class="sim-note"><span class="sim-pill">${ic('shield', 'ico-xs')}模擬平台</span><br>不會連到真的 Facebook，也不需要密碼：<br>登入的是虛構的示範帳號（模擬書中 2009 年的 Facebook 登入）。<br>資料只存在這台裝置的瀏覽器，不會上傳。</p>""")
+rep('<button class="btn btn-fb" id="fbgo"><span class="f" aria-hidden="true">f</span>以 Facebook 帳號繼續</button>', '<button class="btn btn-fb" id="fbgo">${ic(\'user\')}選擇示範帳號登入</button>')
 rep("""本機模擬平台上的帳號（不需要密碼）。""", """示範帳號（不需要密碼）。同一台裝置可以隨時切換，看看朋友收到的棒與邀請。""")
 rep("""本機模擬的授權流程（書第 6、13 章）：<br>auth.createToken → sim.approveToken（本機捷徑）→ auth.getSession""",
     """模擬的授權流程（書第 6、13 章）：<br>auth.createToken → sim.approveToken（模擬捷徑）→ auth.getSession""")
@@ -140,7 +141,7 @@ rep("""['user', '#1877F2', '登入與授權同意', '第 6、13 章', 'auth.crea
 rex(r"""<div class="row wrap" style="justify-content:center;margin-top:16px;gap:8px"><a class="btn btn-primary" href="/">.*?</div></div>""",
     """<div class="row wrap" style="justify-content:center;margin-top:16px;gap:8px"><a class="btn btn-primary" href="send">${ic('sparkle', 'ico-sm')}送一個棒</a><button class="btn btn-secondary" data-act="reset">${ic('bolt', 'ico-sm')}重設示範資料</button></div></div>""")
 rex(r"""<div class="banner warn" style="margin-top:14px">\$\{ic\('shield'\)\}<div class="small"><b>這是本機模擬，不是真的 Facebook。</b>.*?</div></div>""",
-    """<div class="banner warn" style="margin-top:14px">${ic('shield')}<div class="small"><b>雲端版：資料存在這支手機的瀏覽器，不會上傳。</b>這不是真的 Facebook：後端換成瀏覽器裡的「2009 年 Facebook 平台模擬」，帳號都是示範帳號、不需要密碼，也不連任何 Facebook 服務。書中的 REST API、FBML、通知、範本記事在真實世界都已停用。另有本機 PHP 版（Elaine 的 Mac 上），是《Facebook 程式開發經典》照書實作的學習地圖的一部分。</div></div>""")
+    """<div class="banner warn" style="margin-top:14px">${ic('shield')}<div class="small"><b>雲端版：資料存在這支手機的瀏覽器，不會上傳。</b>這不是真的 Facebook：後端換成瀏覽器裡的「2009 年 Facebook 平台模擬」，帳號都是示範帳號、不需要密碼，也不連任何 Facebook 服務。書中的 REST API、FBML、通知、範本記事在真實世界都已停用。本機 PHP 版是學習地圖：照《Facebook 程式開發經典》逐章實作，在作者自己的電腦上執行；這個雲端版是拿來用的版本。</div></div>""")
 rex(r"""<div class="card card-pad small" style="line-height:1.75">瀏覽器只跟送棒的網址.*?</div>`, \{ back: true \}\);""",
     """<div class="card card-pad small" style="line-height:1.75">雲端版是純靜態網站（GitHub Pages）：<code>server.js</code> 是搬進瀏覽器的「產品伺服器」（和本機版的 PHP 動作一一對應），<code>platform.js</code> 是瀏覽器裡的 2009 平台模擬，提供 users.getInfo、friends.get、feed.publishUserAction、stream.publish、notifications.send、profile.setFBML、comments.add、fql.multiquery、batch.run 等同名方法，所以「每頁 API 呼叫數」照樣算得出來。資料（棒、讚、留言、通知、邀請、A/B 指派、活動紀錄）存在這台裝置的 localStorage，目前約 <span id="kb">…</span> KB；加入主畫面後離線也能用。</div>
     <div class="section-title">資料</div><div class="card card-pad"><p class="small muted" style="margin:0 0 10px">想從頭再玩一次？重設會清掉這台裝置上的所有變更（送出的棒、留言、讚、邀請、登入狀態），回到 30 天的示範資料。</p><button class="btn btn-secondary btn-block" data-act="reset">${ic('bolt', 'ico-sm')}重設示範資料</button></div>`, { back: true });
@@ -156,6 +157,7 @@ rep("""  const b = e.target.closest('[data-act]'); if (!b) return;""", """  cons
 # 13. 路由表加上「2009 平台」檢視
 rep('title="tools/seed.php 產生的示範資料"', 'title="內建的示範資料（assets/seed.json）"')
 rep('來自 <code>tools/seed.php</code> 產生的示範資料；其餘是真的在送棒裡操作產生的。', '來自內建的示範資料（<code>assets/seed.json</code>，虛構人物）；其餘是你在這台裝置上真的操作產生的。')
+rep("sheet('選擇測試帳號'", "sheet('選擇示範帳號'")
 rep('開發人員（John Maver、Cappy Popp）', '開發人員（John Mercer、Casey Park，雲端版的虛構示範人物）')
 rep("""[/^\\/c\\/(\\d+)$/, viewDetail, 'home'],""", """[/^\\/c\\/(\\d+)$/, viewDetail, 'home'], [/^\\/platform$/, viewPlatform, 'me'],""")
 
