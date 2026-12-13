@@ -181,7 +181,7 @@ function card(c, o = {}) {
   return `<article class="cc" data-cid="${c.id}" style="--c1:${cat.c1};--c2:${cat.c2}">
     <header class="cc-head"><div class="cc-pair">${av(c.from, 'av-40')}${av(c.to)}</div>
       <div class="grow"><div class="cc-who"><a href="u/${c.from.uid}">${esc(c.from.name)}</a> 送給 <a href="u/${c.to.uid}">${esc(c.to.name)}</a></div>
-      <div class="cc-meta"><time datetime="${new Date(c.ts * 1000).toISOString()}">${ago(c.ts)}</time>${c.demo ? '<span class="demo-tag" title="tools/seed.php 產生的示範資料">示範</span>' : ''}</div></div></header>
+      <div class="cc-meta"><time datetime="${new Date(c.ts * 1000).toISOString()}">${ago(c.ts)}</time>${c.demo ? '<span class="demo-tag" title="內建的示範資料（assets/seed.json）">示範</span>' : ''}</div></div></header>
     <div class="cc-body" data-open="${c.id}" role="link" tabindex="0" aria-label="開啟這張卡片">${catIcon(c.cat, 52, 16)}<div class="grow"><div class="cc-cat">${esc(cat.zh)}<small>${esc(cat.en)}</small></div><p class="cc-reason">${esc(c.reason)}</p></div></div>
     ${likers ? `<div class="cc-likers"><svg class="ico ico-xs heart-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="${P.heart}"/></svg>${likers}</div>` : ''}
     <div class="cc-actions"><button class="act ${c.liked ? 'liked' : ''}" data-like="${c.id}" aria-pressed="${c.liked}" aria-label="讚">${ic('heart')}<span class="num">${c.likes || '讚'}</span></button>
@@ -753,7 +753,7 @@ async function viewInsights() {
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   const d = r.demo; const ab = r.ab; const v1 = ab.v[1], v2 = ab.v[2];
   const maxCat = Math.max(1, ...r.cats.map(c => c.n)); const maxSrc = Math.max(1, ...r.sources.map(s => s.n));
-  $('#view').innerHTML = `<div class="banner warn">${ic('info')}<div class="small"><b>含示範資料</b>：棒 ${pct(d.compliments[0], d.compliments[1])}%、活動紀錄 ${pct(d.events[0], d.events[1])}%、A/B 通知 ${pct(d.notifs[0], d.notifs[1])}%、邀請 ${pct(d.invites[0], d.invites[1])}% 來自 <code>tools/seed.php</code> 產生的示範資料；其餘是真的在送棒裡操作產生的。</div></div>
+  $('#view').innerHTML = `<div class="banner warn">${ic('info')}<div class="small"><b>含示範資料</b>：棒 ${pct(d.compliments[0], d.compliments[1])}%、活動紀錄 ${pct(d.events[0], d.events[1])}%、A/B 通知 ${pct(d.notifs[0], d.notifs[1])}%、邀請 ${pct(d.invites[0], d.invites[1])}% 來自內建的示範資料（<code>assets/seed.json</code>，虛構人物）；其餘是你在這台裝置上真的操作產生的。</div></div>
     <div class="kpis"><div class="kpi"><div class="l">今日活躍</div><div class="v">${r.kpi.dauToday}</div><div class="s">DAU</div></div><div class="kpi"><div class="l">7 日活躍</div><div class="v">${r.kpi.wau}</div><div class="s">WAU · 30 日 ${r.kpi.mau}</div></div>
       <div class="kpi"><div class="l">30 天送出</div><div class="v">${r.kpi.sends30}</div><div class="s">每位活躍用戶 ${r.kpi.perActive} 個</div></div><div class="kpi"><div class="l">用戶</div><div class="v">${r.kpi.members}</div><div class="s">黏著度 DAU/MAU ${r.kpi.stickiness}%</div></div></div>
     <div class="grid-2" style="margin-top:14px"><div class="card chart-card"><h3>每日活躍用戶</h3><div class="sub">最近 30 天 · 有任何動作（瀏覽、送棒、留言…）的用戶數</div>${lineChart(r.days, [{ data: r.dau, color: '#1877F2' }], { label: '每日活躍用戶' })}</div>

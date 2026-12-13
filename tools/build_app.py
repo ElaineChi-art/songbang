@@ -154,6 +154,8 @@ rep("""  const b = e.target.closest('[data-act]'); if (!b) return;""", """  cons
   if (b.dataset.act === 'reset') { confirmReset(); return; }""")
 
 # 13. 路由表加上「2009 平台」檢視
+rep('title="tools/seed.php 產生的示範資料"', 'title="內建的示範資料（assets/seed.json）"')
+rep('來自 <code>tools/seed.php</code> 產生的示範資料；其餘是真的在送棒裡操作產生的。', '來自內建的示範資料（<code>assets/seed.json</code>，虛構人物）；其餘是你在這台裝置上真的操作產生的。')
 rep('開發人員（John Maver、Cappy Popp）', '開發人員（John Mercer、Casey Park，雲端版的虛構示範人物）')
 rep("""[/^\\/c\\/(\\d+)$/, viewDetail, 'home'],""", """[/^\\/c\\/(\\d+)$/, viewDetail, 'home'], [/^\\/platform$/, viewPlatform, 'me'],""")
 
