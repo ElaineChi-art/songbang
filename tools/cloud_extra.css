@@ -1,0 +1,22 @@
+/* ---------- 雲端版：「2009 平台」檢視（刻意做成 2009 年 Facebook 的樣子） ---------- */
+.fb09 { overflow: hidden; font-family: "Lucida Grande", Tahoma, -apple-system, "PingFang TC", sans-serif; }
+.fb09-head { background: #3b5998; color: #fff; padding: 10px 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fb09-logo { font-weight: 800; font-size: 18px; letter-spacing: -.5px; font-family: "Klavika", "Helvetica Neue", Arial, sans-serif; }
+.fb09-sub { font-size: 12.5px; opacity: .9; }
+.fb09-story { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); align-items: flex-start; }
+.fb09-story:first-of-type { border-top: 0; }
+.fb09-unread { background: color-mix(in srgb, #3b5998 8%, transparent); }
+.fb09-title { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.fb09-title a, .fb09-box a { color: #3b5998; font-weight: 600; }
+.fb09-att { margin-top: 6px; padding: 8px 10px; border-left: 3px solid #d8dfea; font-size: 13px; color: var(--text-2); }
+.fb09-meta { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+.fb09-empty { padding: 26px 16px; text-align: center; color: var(--text-3); font-size: 14px; }
+.fb09-box { margin: 14px; border: 1px solid #d8dfea; border-radius: 4px; background: #fff; color: #333; }
+.fb09-box-h { background: #eceff5; color: #3b5998; font-weight: 700; font-size: 12px; padding: 5px 8px; border-bottom: 1px solid #d8dfea; }
+.fb09-box-b { padding: 8px 10px; }
+.fb09-mail { padding: 12px 14px; border-top: 1px solid var(--border); }
+.fb09-mail:first-of-type { border-top: 0; }
+.fb09-mail pre { white-space: pre-wrap; font: inherit; font-size: 13.5px; color: var(--text-2); margin: 6px 0 0; overflow-wrap: anywhere; }
+.boot { min-height: 100vh; display: grid; place-items: center; color: var(--text-2); }
+.boot svg { animation: bootp 1.2s ease-in-out infinite; }
+@keyframes bootp { 50% { transform: scale(.92); opacity: .7; } }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>送棒 — 稱讚你的朋友</title>
+<meta name="description" content="用一個棒，讓朋友知道你看見了他的好。">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="送棒">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div id="app" aria-live="polite"><div class="boot" aria-label="載入中"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1877F2"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#bt)"/><path d="M24 9.5l3.6 9.2 9.4 3.8-9.4 3.8L24 35.5l-3.6-9.2-9.4-3.8 9.4-3.8z" fill="#fff"/></svg></div></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">送棒需要啟用 JavaScript。</p></noscript>
+<script src="assets/platform.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/server.js"></script>
+<script>
+/* 啟動：載入（或第一次建立）這台裝置上的資料 → 取得目前登入者 → 載入畫面 */
+(async () => {
+  try { await SBStore.init(); }
+  catch (e) {
+    document.getElementById('app').innerHTML = '<div class="boot"><p style="max-width:300px;text-align:center;line-height:1.6">第一次開啟需要網路來下載示範資料。請連上網路後重新整理。</p></div>';
+    return;
+  }
+  const me = (await SBServer.handle('me')).body;
+  window.SB = { cats: SBServer.CATS, me, appId: SBStore.APP_ID };
+  const s = document.createElement('script'); s.src = 'assets/app.js'; document.body.append(s);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
